@@ -4,93 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#145b73">
-<title>空き家バンクAX｜袖ケ浦 AX</title>
-<meta name="description" content="袖ケ浦市空き家バンクを利用者目線で見える化し、物件情報へのアクセスと制度改善を考える非公式AXプロトタイプ。">
+<title>袖ケ浦市 空家バンクAX｜物件を探す・空家を登録する</title>
+<meta name="description" content="袖ケ浦市空家バンクの物件情報、利用登録の流れ、所有者・利用希望者の相談先を利用者目線で整理した非公式AXプロトタイプ。">
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#183247;background:#edf5f8;--blue:#12627d;--line:#d4e2e9;--muted:#587080}*{box-sizing:border-box}body{margin:0;padding:20px 14px 90px}main{max-width:900px;margin:auto}.notice{background:#15344c;color:white;padding:12px 16px;border-radius:12px;font-size:.86rem;line-height:1.7}.hero{padding:28px 4px 20px}.eyebrow{color:#087d80;font-weight:900;letter-spacing:.12em;font-size:.75rem}h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin:10px 0}p{line-height:1.8;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #193c5010}.tag{display:inline-block;padding:5px 9px;border-radius:8px;background:#e6f4f2;color:#096b63;font-size:.78rem;font-weight:850}.price{font-size:clamp(2rem,8vw,3rem);font-weight:950;color:#145b73;margin:8px 0}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{padding:12px;border-radius:12px;background:#f2f7f9}.fact small{display:block;color:#647d8a;font-weight:750}.fact strong{display:block;margin-top:5px;font-size:1.05rem}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;margin:5px 6px 5px 0;border-radius:11px;background:var(--blue);color:white;text-decoration:none;font-weight:850}.cta.secondary{background:#e8f0f4;color:#17475c}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 44px;line-height:1.7}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dceff0;color:#075e66;font-weight:900}.issue{border-left:4px solid #d49a35;padding:10px 14px;margin:12px 0;background:#fff9ed;border-radius:0 10px 10px 0}.proposal{border-left:4px solid #14877c;padding:10px 14px;margin:12px 0;background:#eff9f6;border-radius:0 10px 10px 0}.small{font-size:.83rem}.back{display:inline-block;margin:16px 0;color:#12627d;font-weight:850}@media(max-width:520px){.facts{grid-template-columns:1fr 1fr}.panel{padding:16px}}button:focus-visible,a:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
-
-/* Evidence-led impact diagrams */
-.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.impact-stat{padding:16px;border-radius:14px;background:#f3f8fa}.impact-stat strong{display:block;font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;color:#145b73}.impact-stat small{color:#587080;font-weight:750}.bar{display:flex;height:18px;overflow:hidden;border-radius:99px;background:#e4edf1;margin:12px 0}.bar .deal{width:46.1538%;background:#168b72}.bar .withdraw{width:53.8462%;background:#d4a04b}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#456170}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:16px 0}.flow-step{position:relative;background:#edf5f7;border:1px solid #d4e2e9;border-radius:12px;padding:13px 9px;text-align:center;font-weight:850;font-size:.9rem;line-height:1.5}.flow-step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:38%;z-index:2;color:#147c83;font-size:1.1rem;font-weight:950}.flow-step em{display:block;font-style:normal;font-size:.72rem;font-weight:650;color:#587080;margin-top:5px}.effect-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.effect{padding:13px;border:1px solid #cfe4df;border-radius:12px;background:#f0f8f5}.effect strong{display:block;color:#11685e;margin-bottom:5px}.evidence-note{font-size:.82rem;color:#617987;line-height:1.7}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:9px 10px;border-bottom:1px solid #dbe6eb;text-align:left;white-space:nowrap}th{background:#eef4f6;color:#355365}.pill-ok{color:#08765e;font-weight:850}.pill-out{color:#98661d;font-weight:850}@media(max-width:620px){.impact-grid,.effect-list{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow-step:nth-child(2):after{display:none}.flow-step:nth-child(3):after{content:"↓";right:calc(50% - 6px);top:auto;bottom:-16px}.flow-step{min-height:92px}.table-wrap{margin-right:-5px}}
- .property-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.property-gallery figure{margin:0;min-width:0;background:#f2f7f9;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.property-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5edf0}.property-gallery figcaption{padding:7px 10px;font-size:.78rem;color:#587080;font-weight:750}@media(min-width:700px){.property-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+:root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#183247;background:#edf5f8;--blue:#12627d;--dark:#15344c;--line:#d4e2e9;--muted:#587080;--green:#087767;--gold:#a66c13}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:14px 14px 100px}main{max-width:980px;margin:auto}.notice{background:var(--dark);color:white;padding:12px 16px;border-radius:12px;font-size:.86rem;line-height:1.7}.back{display:inline-block;margin:14px 0;color:var(--blue);font-weight:850}.hero{padding:20px 4px 16px}.eyebrow{color:#087d80;font-weight:900;letter-spacing:.12em;font-size:.75rem}h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin:10px 0}h2{font-size:1.45rem;line-height:1.4;margin:8px 0 14px}h3{font-size:1.1rem;margin:18px 0 8px}p{line-height:1.8;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #193c5010}.tag{display:inline-block;padding:5px 9px;border-radius:8px;background:#e6f4f2;color:#096b63;font-size:.78rem;font-weight:850}.small,.evidence-note{font-size:.83rem;color:#617987;line-height:1.75}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;margin:5px 6px 5px 0;border-radius:11px;background:var(--blue);color:white;text-decoration:none;font-weight:850}.cta.secondary{background:#e8f0f4;color:#17475c}.cta.green{background:var(--green)}.cta:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e5a900;outline-offset:3px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.jump a{background:#e8f0f4;color:#17475c;text-decoration:none;border-radius:999px;padding:9px 13px;font-weight:800;font-size:.88rem}.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.hero-action{display:block;text-decoration:none;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;color:#183247}.hero-action strong{display:block;font-size:1.1rem;margin-bottom:5px}.hero-action span{font-size:.86rem;color:var(--muted);line-height:1.6}.hero-action.primary{border-color:#168b72;background:#f0f8f5}.count-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#15344c;color:white;border-radius:14px;padding:13px 16px}.count-strip strong{font-size:1.8rem}.count-strip small{color:#d9e8ef}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{padding:12px;border-radius:12px;background:#f2f7f9}.fact small{display:block;color:#647d8a;font-weight:750}.fact strong{display:block;margin-top:5px;font-size:1.05rem}.price{font-size:clamp(2rem,8vw,3rem);font-weight:950;color:#145b73;margin:8px 0}.property-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.property-gallery figure{margin:0;min-width:0;background:#f2f7f9;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.property-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e5edf0}.property-gallery figcaption{padding:7px 10px;font-size:.78rem;color:#587080;font-weight:750}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 44px;line-height:1.7}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dceff0;color:#075e66;font-weight:900}.issue{border-left:4px solid #d49a35;padding:10px 14px;margin:12px 0;background:#fff9ed;border-radius:0 10px 10px 0}.proposal{border-left:4px solid #14877c;padding:10px 14px;margin:12px 0;background:#eff9f6;border-radius:0 10px 10px 0}.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.impact-stat{padding:16px;border-radius:14px;background:#f3f8fa}.impact-stat strong{display:block;font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;color:#145b73}.impact-stat small{color:#587080;font-weight:750}.bar{display:flex;height:18px;overflow:hidden;border-radius:99px;background:#e4edf1;margin:12px 0}.bar .deal{width:46.1538%;background:#168b72}.bar .withdraw{width:53.8462%;background:#d4a04b}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#456170}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}.flow-step{background:#edf5f7;border:1px solid var(--line);border-radius:12px;padding:13px 9px;text-align:center;font-weight:850;font-size:.9rem;line-height:1.5}.flow-step em{display:block;font-style:normal;font-size:.72rem;font-weight:650;color:var(--muted);margin-top:5px}.effect-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.effect{padding:13px;border:1px solid #cfe4df;border-radius:12px;background:#f0f8f5}.effect strong{display:block;color:#11685e;margin-bottom:5px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:9px 10px;border-bottom:1px solid #dbe6eb;text-align:left;vertical-align:top}th{background:#eef4f6;color:#355365}.faq details{border-bottom:1px solid var(--line);padding:12px 2px}.faq summary{cursor:pointer;font-weight:850;color:#21465b;line-height:1.6}.faq details p{margin:8px 0 2px}.contact{background:#f2f7f9;border-radius:14px;padding:16px}.contact strong{font-size:1.25rem}.sticky-actions{position:fixed;z-index:10;bottom:10px;left:50%;transform:translateX(-50%);width:min(94vw,700px);display:flex;gap:8px;padding:8px;background:#ffffffed;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #193c5030}.sticky-actions a{flex:1;text-align:center;margin:0;padding:10px 8px;font-size:.88rem}
+@media(min-width:700px){.property-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:620px){.panel{padding:16px}.hero-actions{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-grid,.effect-list{grid-template-columns:1fr 1fr}.facts{grid-template-columns:1fr 1fr}.sticky-actions{bottom:6px}.sticky-actions a{font-size:.8rem}}
+</style>
 </head>
 <body>
 <main>
-<div class="notice"><strong>非公式・個人制作の実験ページ</strong><br>袖ケ浦市および関係団体の公式ページではありません。掲載情報は提供された調査内容をもとにした参考情報です。申込み・契約の前に必ず市の最新情報をご確認ください。</div>
+<div class="notice"><strong>非公式・個人制作の実験ページ（袖ケ浦市の公式ページではありません）</strong><br>市の公開情報を利用者目線で整理し、使いやすい入口を試作しています。物件の募集状況・条件・申込方法は、必ず市の公式ページまたは担当窓口で最新情報をご確認ください。</div>
 <a class="back" href="../">← 袖ケ浦 AX ポータルへ戻る</a>
-<header class="hero"><div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div><h1>空き家バンクを、<br>「探せる入口」に。</h1><p>制度があるだけでは、住まいや店舗を探す人には届きません。物件情報への入口から、見学・相談までの道のりを利用者目線で見える化します。</p></header>
-<section class="panel" aria-labelledby="listing-title">
-<span class="tag">提供情報に基づく掲載例・1件</span><h2 id="listing-title">物件番号10｜蔵波</h2><div class="price">158,000円<span style="font-size:1rem">／月</span></div><div class="property-gallery" aria-label="袖ケ浦市公式掲載の物件写真">
+<header class="hero">
+<div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div>
+<h1>空家バンクを、<br>「探せる・相談できる入口」に。</h1>
+<p>家を探している方も、空家を貸したい・売りたい方も。まず自分に必要な情報へ進めるように、物件・手続き・相談先を整理しました。</p>
+<div class="hero-actions">
+<a class="hero-action primary" href="#property"><strong>🔎 空家を探したい方</strong><span>募集中の物件、費用、登録から内覧までの流れを見る</span></a>
+<a class="hero-action" href="#owner"><strong>🏠 空家を貸したい・売りたい方</strong><span>登録できる条件、必要書類、相談先を見る</span></a>
+</div>
+<div class="count-strip"><strong>1件</strong><span>募集中の掲載物件<br><small>2026年12月22日の確認時点。募集状況は変わる場合があります。</small></span><span style="margin-left:auto;font-size:.8rem">一覧ページの更新日：2025年4月19日</span></div>
+</header>
+<nav class="jump" aria-label="ページ内メニュー"><a href="#property">物件を見る</a><a href="#how-to-use">利用登録の流れ</a><a href="#owner">所有者の方</a><a href="#faq">よくある質問</a><a href="#contact">相談先</a></nav>
+
+<section class="panel" id="property" aria-labelledby="listing-title">
+<span class="tag">募集中として掲載されている物件</span><h2 id="listing-title">物件番号10｜蔵波</h2>
+<div class="price">158,000円<span style="font-size:1rem">／月</span></div>
+<div class="facts"><div class="fact"><small>所在地</small><strong>袖ケ浦市蔵波24-6</strong></div><div class="fact"><small>物件種別</small><strong>店舗兼住居</strong></div><div class="fact"><small>募集区分</small><strong>賃貸・募集中（確認時点）</strong></div><div class="fact"><small>登録年月</small><strong>令和7年4月</strong></div></div>
+<div class="property-gallery" aria-label="袖ケ浦市公式掲載の物件写真">
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26832.JPG" alt="物件番号10の公式掲載写真1" loading="lazy"><figcaption>公式掲載写真 1</figcaption></figure>
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26833.JPG" alt="物件番号10の公式掲載写真2" loading="lazy"><figcaption>公式掲載写真 2</figcaption></figure>
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26835.JPG" alt="物件番号10の公式掲載写真3" loading="lazy"><figcaption>公式掲載写真 3</figcaption></figure>
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26836.JPG" alt="物件番号10の公式掲載写真4" loading="lazy"><figcaption>公式掲載写真 4</figcaption></figure>
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26837.JPG" alt="物件番号10の公式掲載写真5" loading="lazy"><figcaption>公式掲載写真 5</figcaption></figure>
 <figure><img src="https://www.city.sodegaura.lg.jp/uploaded/image/26838.JPG" alt="物件番号10の公式掲載写真6" loading="lazy"><figcaption>公式掲載写真 6</figcaption></figure>
-</div><p class="small">写真出典：袖ケ浦市公式「空家バンク物件詳細情報‐物件番号10‐」。画像は市公式サイトから直接表示しています。掲載状況・写真の最新性は公式ページでご確認ください。</p>
-
-<div class="facts"><div class="fact"><small>所在地</small><strong>袖ケ浦市蔵波24-6</strong></div><div class="fact"><small>物件種別</small><strong>店舗兼住居</strong></div><div class="fact"><small>募集区分</small><strong>賃貸・募集中</strong></div><div class="fact"><small>登録時期</small><strong>令和7年4月</strong></div></div>
-<p class="small">※所在地の詳細、建物の状態、面積、間取り、写真、内覧可否、募集継続状況は、このページでは確認できていません。月額賃料以外の費用も未確認です。</p><p class="map-link"><a class="cta secondary" href="https://maps.app.goo.gl/prQmHHsTKGvrJpMDA" target="_blank" rel="noopener">📍 Googleマップで物件位置を確認 ↗</a> <a class="cta" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.4509132%2C139.9949255" target="_blank" rel="noopener">📷 Googleマップで現地写真を見る ↗</a></p><p class="small">住所・地図リンク：〒299-0243 千葉県袖ケ浦市蔵波24-6。ユーザー提供のGoogleマップ共有リンクで位置を確認できます。</p>
-<a class="cta" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">袖ケ浦市空家バンク制度（公式） ↗</a><a class="cta secondary" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/bankjyouhoichiran.html" target="_blank" rel="noopener">現在の物件一覧 ↗</a>
+</div>
+<p class="small">写真出典：袖ケ浦市公式「空家バンク物件詳細情報・物件番号10」。市公式サイトから画像を直接表示しています。</p>
+<div class="proposal"><strong>この物件について、公開情報だけでは分からないこと</strong><br>間取り図・床面積・築年・設備・修繕履歴・賃料以外の費用・駐車場条件は、この試作ページでは確認できていません。契約条件や現況は、問い合わせ時にご確認ください。</div>
+<p><a class="cta secondary" href="https://maps.app.goo.gl/prQmHHsTKGvrJpMDA" target="_blank" rel="noopener">📍 Googleマップで物件位置を確認 ↗</a><a class="cta" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=35.4509132%2C139.9949255" target="_blank" rel="noopener">📷 Googleマップで現地写真を見る ↗</a></p>
+<p class="small">地図は利用者から提供された共有位置です。詳細所在地・内覧の申込は、市の案内では利用登録完了後となっています。</p>
+<a class="cta green" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/bankjyouhoichiran.html" target="_blank" rel="noopener">市の最新物件一覧で募集状況を確認 ↗</a>
+<a class="cta secondary" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">空家バンク制度・利用条件（公式） ↗</a>
 </section>
 
-<section class="panel" id="historical-results" aria-labelledby="historical-title">
-<span class="tag">市公式PDFの実績資料を可視化</span>
-<h2 id="historical-title">過去13件の成約・取下げ結果</h2>
-<p>市が公開する「成約済・取下げ物件一覧」（PDF・1ページ）に掲載された物件番号1〜13を集計しました。</p>
-<div class="impact-grid">
- <div class="impact-stat"><strong>6件</strong><small>成約済｜全体の46.2%</small></div>
- <div class="impact-stat"><strong>7件</strong><small>取下げ｜全体の53.8%</small></div>
+<section class="panel" id="how-to-use">
+<span class="tag">借りたい・買いたい方</span><h2>登録から内覧までの流れ</h2>
+<ol class="steps">
+<li><strong>まず制度・物件を確認する</strong><br>掲載物件、利用条件、現状引渡し等の注意事項を確認します。</li>
+<li><strong>都市整備課へ相談する</strong><br>相談だけでも可能です。登録条件や必要書類、現在の募集状況を確認してください。</li>
+<li><strong>利用登録を申し込む</strong><br>利用登録申込書、誓約書、本人確認書類の写しを提出します。</li>
+<li><strong>登録完了を待つ</strong><br>市の物件一覧では、申込みから登録完了まで<strong>3週間程度</strong>と案内されています。</li>
+<li><strong>希望物件の詳細確認・内覧へ</strong><br>詳細所在地や内覧の申込みは、利用登録完了後に行えます。物件調査・見学等は現地への同行が必要と案内されています。</li>
+<li><strong>条件を確認し、契約へ</strong><br>売買・賃貸の交渉や契約は宅建協会会員が仲介します。成立時には所定の仲介手数料が発生します。</li>
+</ol>
+<div class="issue"><strong>先に知っておきたいこと</strong><br>利用登録には約3週間かかります。登録前に確認できる範囲、登録後に案内される情報、必要書類を最初に把握してから進めると安心です。</div>
+<a class="cta" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">公式の利用登録方法・申請書類を見る ↗</a>
+</section>
+
+<section class="panel" id="owner">
+<span class="tag">貸したい・売りたい方</span><h2>空家の活用を、まず相談してみませんか</h2>
+<p>相続した家、転居後に使わなくなった家、今後の活用先に迷っている家など、登録できる可能性があります。市の公式案内でも、まず相談するよう案内されています。</p>
+<div class="effect-list">
+<div class="effect"><strong>相続した家</strong>住む予定がなく、空家になっている。</div>
+<div class="effect"><strong>転居・住み替え</strong>今の家を今後どうするか迷っている。</div>
+<div class="effect"><strong>遠方に住んでいる</strong>郵送・電子申請で受け付ける手続きがあります。</div>
+<div class="effect"><strong>店舗・併用住宅</strong>対象条件に当てはまるか相談したい。</div>
 </div>
+<h3>登録対象の主な条件（公式案内の要約）</h3>
+<ul><li>市内にある一戸建て住宅または併用住宅であること。</li><li>建物と土地の所有者が同一であること。</li><li>すでに不動産業者等と媒介契約を締結している物件など、登録できない場合があります。</li></ul>
+<h3>申込み時に必要な書類</h3>
+<ol><li>空家バンク物件登録申込書</li><li>物件登録カード（その1〜その4）</li><li>所有者本人であることを確認できる書類の写し</li></ol>
+<p class="small">対象条件・必要書類は公式案内の要約です。個別事情によって扱いが異なる場合があるため、提出前に都市整備課へご確認ください。</p>
+<a class="cta green" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">所有者向けの登録方法・様式を見る ↗</a>
+</section>
+
+<section class="panel" id="remote">
+<h2>袖ケ浦市から遠方にお住まいの方へ</h2>
+<p>市の公式案内では、登録申込みの一部手続きについて郵送・電子申請を受け付けています。一方、物件の調査・見学等は現地への同行が必要です。</p>
+<div class="table-wrap"><table><thead><tr><th>手続き</th><th>公式案内で確認できる方法</th></tr></thead><tbody><tr><td>登録申込みの一部</td><td>郵送・電子申請に対応</td></tr><tr><td>物件調査・見学</td><td>現地への同行が必要</td></tr><tr><td>対象となる申請・必要書類</td><td>担当課へ事前確認</td></tr></tbody></table></div>
+<a class="cta secondary" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">公式ページの電子申請案内を確認 ↗</a>
+</section>
+
+<section class="panel" id="historical-results">
+<span class="tag">市公式PDFの過去掲載実績</span><h2>過去13件の成約・取下げ結果</h2>
+<p>市が公開する「成約済・取下げ物件一覧」に掲載された物件番号1〜13を集計しました。</p>
+<div class="impact-grid"><div class="impact-stat"><strong>6件</strong><small>成約済｜46.2%</small></div><div class="impact-stat"><strong>7件</strong><small>取下げ｜53.8%</small></div></div>
 <div class="bar" role="img" aria-label="13件中、成約済6件、取下げ7件"><span class="deal"></span><span class="withdraw"></span></div>
 <div class="legend"><span><i class="dot" style="background:#168b72"></i>成約済 6件</span><span><i class="dot" style="background:#d4a04b"></i>取下げ 7件</span></div>
-<h3>取下げ7件の内訳</h3>
-<div class="impact-grid">
- <div class="impact-stat"><strong>6件</strong><small>所有者の意向による取下げ</small></div>
- <div class="impact-stat"><strong>1件</strong><small>台風被害による取下げ</small></div>
+<h3>取下げ7件の内訳</h3><div class="impact-grid"><div class="impact-stat"><strong>6件</strong><small>所有者の意向</small></div><div class="impact-stat"><strong>1件</strong><small>台風被害</small></div></div>
+<p class="evidence-note">対象期間：平成29年10月〜令和5年2月。これは過去の掲載履歴の集計であり、現在の成約率や制度全体の成果を示すものではありません。取下げの原因をウェブページの使いにくさと結びつけることもできません。</p>
+<a class="cta secondary" href="https://www.city.sodegaura.lg.jp/uploaded/attachment/31897.pdf" target="_blank" rel="noopener">根拠となる市公式PDFを見る ↗</a>
+</section>
+
+<section class="panel faq" id="faq">
+<span class="tag">初めての方向け</span><h2>よくある質問</h2>
+<details><summary>Q1. 相談したら、必ず利用登録しなければいけませんか？</summary><p>市の制度ページでは相談を随時受け付けています。相談のみでよいか、必要書類や登録条件とあわせて担当課へ確認できます。</p></details>
+<details><summary>Q2. 物件の詳しい住所は、いつ分かりますか？</summary><p>市の物件一覧では、詳細所在地の情報は利用登録完了後と案内されています。</p></details>
+<details><summary>Q3. 内覧はいつ申し込めますか？</summary><p>市の案内では、内覧の申込みは利用登録完了後です。物件の調査・見学等は現地への同行が必要とされています。</p></details>
+<details><summary>Q4. 利用登録にはどのくらいかかりますか？</summary><p>市の物件一覧には、申込みから登録完了まで3週間程度と記載されています。</p></details>
+<details><summary>Q5. 登録に必要な書類は何ですか？</summary><p>利用希望者は利用登録申込書、誓約書、本人確認書類の写しが必要です。所有者は物件登録申込書、物件登録カード、本人確認書類の写しが必要です。</p></details>
+<details><summary>Q6. 遠方からでも申込みできますか？</summary><p>登録申込みの一部手続きは郵送・電子申請に対応しています。ただし、物件調査・見学等は現地への同行が必要です。</p></details>
+<details><summary>Q7. 契約や交渉に市は立ち会いますか？</summary><p>市の制度ページでは、契約・交渉には市は関与せず、協定を結んだ宅建協会会員が仲介すると案内されています。</p></details>
+<details><summary>Q8. 仲介手数料はかかりますか？</summary><p>市の案内では、契約成立時に所定の仲介手数料が発生します。金額は契約条件等を含め、仲介事業者へご確認ください。</p></details>
+<details><summary>Q9. 建物は修繕してから引き渡されますか？</summary><p>市の物件一覧では、建物・敷地は原則として現状での引渡しと案内されています。修繕の必要性や費用負担は契約前に確認してください。</p></details>
+<details><summary>Q10. 今後、物件が増える予定は分かりますか？</summary><p>このページでは登録予定件数を確認できていません。所有者からの登録相談は随時募集されています。最新の募集状況は市へお問い合わせください。</p></details>
+</section>
+
+<section class="panel" id="historical-context">
+<span class="tag">AX改善の考え方｜仮説</span><h2>「見つける」から「相談する」までを短く</h2>
+<div class="flow"><div class="flow-step">① 見つける<em>募集中件数と物件を先に表示</em></div><div class="flow-step">② 比べる<em>写真・条件・費用を確認</em></div><div class="flow-step">③ 相談する<em>相談先と次の行動を明示</em></div><div class="flow-step">④ 内覧する<em>登録後の手順へ進む</em></div></div>
+<h3>今後、市と一緒に検討できる改善</h3>
+<div class="proposal"><strong>物件情報</strong><br>間取り・面積・築年・設備・修繕履歴・諸費用・駐車場・周辺施設まで、公開可能な範囲で情報を追加する。</div>
+<div class="proposal"><strong>登録の分かりやすさ</strong><br>申請書類を「必要なもの3点」に整理し、登録までの工程・期間・連絡方法を図で示す。</div>
+<div class="proposal"><strong>所有者の負担軽減</strong><br>相続・家財整理・遠方所有者など、相談内容ごとの案内先や支援制度を整理する。</div>
+<div class="proposal"><strong>地域との接続</strong><br>移住相談、創業相談、自治会・ごみ出し・子育て等の暮らし情報へつなぐ。</div>
+<div class="proposal"><strong>運用と検証</strong><br>月次の募集状況確認、問い合わせ対応目安、相談→登録→内覧→成約の推移、利用者アンケートを継続的に確認する。</div>
+<p class="evidence-note">これらは改善提案であり、現行制度で実施済みという意味ではありません。公開情報の追加、オンライン化、目標設定等は市の判断・関係者調整が必要です。</p>
+</section>
+
+<section class="panel" id="contact">
+<span class="tag">相談先</span><h2>迷ったら、都市整備課住宅班へ</h2>
+<div class="contact">
+<strong>袖ケ浦市 都市建設部 都市整備課 住宅班</strong>
+<p>〒299-0292 千葉県袖ケ浦市坂戸市場1番地1<br>中庁舎6階</p>
+<p><strong><a href="tel:0438623645">0438-62-3645</a></strong><br>受付時間の目安：市役所開庁日 9:00〜16:30<br><span class="small">土日・祝日・年末年始を除く。窓口の受付状況は事前にご確認ください。</span></p>
+<a class="cta" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">市公式ページ・問い合わせフォーム ↗</a>
 </div>
-<p class="evidence-note">対象期間：平成29年10月〜令和5年2月。割合は掲載13件を分母に算出（6÷13、7÷13）。これは掲載履歴の集計であり、現在の空き家バンク全体の成約率・事業成果を示すものではありません。また、取下げ理由からウェブ導線が原因だとは判断できません。</p>
-<a class="cta secondary" href="https://www.city.sodegaura.lg.jp/uploaded/attachment/31897.pdf" target="_blank" rel="noopener">根拠となる市公式PDFを開く ↗</a>
-<div class="table-wrap"><table aria-label="過去13件の物件履歴集計"><thead><tr><th>区分</th><th>件数</th><th>割合</th></tr></thead><tbody><tr><td class="pill-ok">成約済</td><td>6</td><td>46.2%</td></tr><tr><td class="pill-out">取下げ</td><td>7</td><td>53.8%</td></tr><tr><td>うち所有者意向</td><td>6</td><td>—</td></tr><tr><td>うち台風被害</td><td>1</td><td>—</td></tr></tbody></table></div>
+<p class="small">相談時は、物件の所在地が分かるものや写真があると説明しやすくなります。必要書類の提出前に、まず電話・公式フォームで確認することをおすすめします。</p>
 </section>
-<section class="panel" aria-labelledby="ax-effect-title">
-<span class="tag">AX導入で期待する効果｜仮説</span>
-<h2 id="ax-effect-title">情報の入口を変えると、何が変わる？</h2>
-<div class="flow" role="img" aria-label="見つける、比較する、相談する、内覧するの4段階"><div class="flow-step">① 見つける<em>一覧へすぐ到達</em></div><div class="flow-step">② 比較する<em>写真・間取り・費用</em></div><div class="flow-step">③ 相談する<em>質問・条件確認</em></div><div class="flow-step">④ 内覧する<em>見学につなげる</em></div></div>
-<h3>利用者・市役所・地域への期待効果</h3>
-<div class="effect-list">
-<div class="effect"><strong>🔎 利用者</strong>探す手間や情報不足による迷いを減らす。</div>
-<div class="effect"><strong>🏢 市役所</strong>問い合わせ内容を整理し、同じ説明の繰り返しを減らす可能性。</div>
-<div class="effect"><strong>🏠 所有者</strong>物件の魅力や条件が伝わり、希望者とのミスマッチを抑える。</div>
-<div class="effect"><strong>🌱 地域</strong>空き家の活用機会を広げ、住まいや店舗の選択肢を増やす。</div>
-</div>
-<p class="evidence-note">上記は改善によって期待する効果で、実測済みの成果ではありません。所有者の意向、建物の状態、災害等による取下げを解消できると保証するものでもありません。</p>
+
+<section class="panel"><h2>公式情報・確認日</h2>
+<ul><li><a href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">袖ケ浦市空家バンク制度</a>（公式ページ更新日：2026年4月1日）</li><li><a href="https://www.city.sodegaura.lg.jp/soshiki/toshi/bankjyouhoichiran.html" target="_blank" rel="noopener">空家バンク物件情報一覧</a>（公式ページ更新日：2025年4月19日）</li><li><a href="https://www.city.sodegaura.lg.jp/uploaded/attachment/31897.pdf" target="_blank" rel="noopener">成約済・取下げ物件一覧PDF</a></li></ul>
+<p class="evidence-note">この試作ページの掲載内容確認日：2026年12月22日。物件番号10の募集状況は確認日時点の表示です。最新状況は必ず市公式ページで確認してください。</p>
 </section>
-<section class="panel" aria-labelledby="measure-title">
-<h2 id="measure-title">効果を「見える数字」で検証する</h2>
-<div class="impact-grid">
-<div class="impact-stat"><strong>入口</strong><small>一覧到達率・離脱率</small></div>
-<div class="impact-stat"><strong>比較</strong><small>写真・間取り等の掲載率</small></div>
-<div class="impact-stat"><strong>相談</strong><small>問い合わせ・内覧移行率</small></div>
-<div class="impact-stat"><strong>成約</strong><small>成約件数・成約までの日数</small></div>
-</div>
-<p>改善前の基準値を取り、一定期間後に同じ指標を比較します。取下げ理由も「所有者都合」「災害・建物状態」「条件不一致」「連絡不成立」など、個人情報に配慮した分類で記録すると、ウェブ改善で対応できる課題と別の支援が必要な課題を分けられます。</p>
-</section>
-<section class="panel"><h2>利用者が情報にたどり着くまで</h2><ol class="steps"><li><strong>制度説明ページを探す</strong><br>物件一覧へのリンクが説明ページ下部にあり、入口を見つけにくい。</li><li><strong>一覧ページを開く</strong><br>提供された確認内容では、表形式の情報が中心で、写真・地図・間取り図がない。</li><li><strong>詳しい情報を知りたい</strong><br>詳細所在地や内覧には利用登録が必要と案内されている。</li><li><strong>書類を提出して登録を待つ</strong><br>申込書・誓約書・身分証の提出が必要で、登録完了まで約3週間との情報。</li></ol><p class="small">上記はユーザー提供の調査内容を整理したものです。必要書類・所要日数・公開範囲は、必ず市の最新案内で再確認してください。</p></section>
-<section class="panel"><h2>入口で離脱を生む4つの課題</h2>
-<div class="issue"><strong>① 一覧への導線が深い</strong><br>制度説明や申請書類の後ろに一覧リンクがある。</div>
-<div class="issue"><strong>② 物件のイメージがつかめない</strong><br>写真・地図・間取り図がなく、候補として比較しにくい。</div>
-<div class="issue"><strong>③ 詳細確認の前に登録が必要</strong><br>検討初期の「少し見てみたい」という段階で手続き負担が発生する。</div>
-<div class="issue"><strong>④ 情報の鮮度が分かりにくい</strong><br>一覧ページの更新日表示が古い場合、募集中かどうか判断しづらい。</div>
-</section>
-<section class="panel"><h2>AX改善提案｜小さく始める5項目</h2>
-<div class="proposal"><strong>1. 物件一覧を入口に置く</strong><br>制度説明ページの上部と市トップから、空き家バンク一覧へ1タップで移動。</div>
-<div class="proposal"><strong>2. 物件カードを標準化</strong><br>外観・室内写真、間取り、地図、賃料、面積、設備、状態、更新日を掲載。</div>
-<div class="proposal"><strong>3. 登録前の情報を充実</strong><br>個人情報や防犯に配慮したうえで、概略地図・写真・間取り・費用などを先に確認できる範囲を検討。</div>
-<div class="proposal"><strong>4. 問い合わせ・内覧予約を簡単に</strong><br>登録前相談、オンライン問い合わせ、内覧希望日の受付を分かりやすくする。</div>
-<div class="proposal"><strong>5. 更新状況を見える化</strong><br>最終確認日、募集状況、次回確認予定を表示し、定期的に掲載内容を点検。</div>
-</section>
-<section class="panel"><h2>改善効果を測る指標</h2><div class="facts"><div class="fact"><small>入口</small><strong>一覧到達率</strong></div><div class="fact"><small>情報</small><strong>写真・間取り掲載率</strong></div><div class="fact"><small>利用</small><strong>問い合わせ・内覧率</strong></div><div class="fact"><small>鮮度</small><strong>更新期限内の掲載率</strong></div></div><p>まず現状値を測定し、改善後に比較します。数値目標は実測前に決めつけず、担当部署と利用者の声を踏まえて設定します。</p></section>
-<section class="panel"><h2>公式情報・確認先</h2><p>物件の募集状況、利用登録条件、必要書類、登録期間、内覧方法は公式窓口で確認してください。</p><a class="cta" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/akiyabank.html" target="_blank" rel="noopener">袖ケ浦市空家バンク制度（公式） ↗</a><a class="cta secondary" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/bankjyouhoichiran.html" target="_blank" rel="noopener">市の空き家バンク物件一覧 ↗</a><a class="cta secondary" href="https://www.city.sodegaura.lg.jp/" target="_blank" rel="noopener">袖ケ浦市公式サイト ↗</a><p class="small">このページは制度の改善可能性を考えるための試作です。個別物件の仲介・紹介・申込み受付は行いません。</p></section>
-<footer class="small">SODEGAURA AX｜非公式・個人制作プロトタイプ</footer>
+<footer class="small">SODEGAURA AX｜非公式・個人制作プロトタイプ｜情報整理・改善検討用</footer>
 </main>
+<div class="sticky-actions" aria-label="固定ショートカット"><a class="cta green" href="#property">🔎 物件を見る</a><a class="cta" href="#contact">☎ まず相談する</a><a class="cta secondary" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 上へ</a></div>
 </body></html>
