@@ -83,6 +83,38 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.access-toolbar,.page-search,.skip-link{display:none!important}body{background:#fff;padding:0 8px 12px}.panel,.share-hub,.route-hub{box-shadow:none;break-inside:avoid}.sticky-actions{display:none!important}}
 
+
+/* やさしい入口・すごろくナビ v1 */
+.easy-start{margin:18px 0 24px;padding:clamp(18px,4vw,30px);border:1px solid #d7e8dd;border-radius:22px;background:linear-gradient(145deg,#f5fbf5 0%,#fffaf0 55%,#f3f8fc 100%);box-shadow:0 8px 24px rgba(35,83,58,.07)}
+.easy-start .easy-kicker{display:inline-block;padding:6px 11px;border-radius:999px;background:#e2f2e7;color:#286447;font-size:.82rem;font-weight:800}
+.easy-start h2{font-size:clamp(1.65rem,5vw,2.55rem);line-height:1.35;margin:12px 0;color:#244d3d}
+.easy-start .easy-lead{font-size:1.02rem;line-height:1.9;color:#49665a;margin:0 0 16px}
+.easy-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.easy-choice{display:flex;gap:12px;align-items:center;min-height:84px;padding:13px;border:1px solid #d7e6dc;border-radius:15px;background:#fff;color:#294b3c;text-decoration:none}
+.easy-choice .emoji{font-size:1.8rem;flex:0 0 38px;text-align:center}
+.easy-choice strong{display:block;font-size:1rem;line-height:1.5}
+.easy-choice small{display:block;color:#63786d;line-height:1.5;margin-top:3px}
+.easy-choice:hover{border-color:#6da98b;background:#fbfffc}
+.sugoroku{margin:20px 0 12px;padding:17px;border-radius:17px;background:#fff;border:1px solid #dce8df}
+.sugoroku h3{margin:0 0 5px;color:#28533f;font-size:1.18rem}
+.sugoroku-intro{font-size:.9rem;color:#63786d;margin:0 0 14px}
+.sugoroku-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+.sugoroku-stop{position:relative;min-height:124px;padding:12px 9px;border:1px solid #d8e8dd;border-radius:14px;background:#f5faf6;text-align:center}
+.sugoroku-stop:nth-child(2){background:#fff8e9;border-color:#f0dfb9}
+.sugoroku-stop:nth-child(3){background:#f0f6ff;border-color:#d5e2f3}
+.sugoroku-stop:nth-child(4){background:#fff3f0;border-color:#f0d8cf}
+.sugoroku-stop .stop-icon{display:block;font-size:1.65rem;margin-bottom:5px}
+.sugoroku-stop b{display:block;font-size:.93rem;color:#294b3c}
+.sugoroku-stop small{display:block;margin-top:5px;font-size:.78rem;line-height:1.5;color:#63786d}
+.sugoroku-arrow{display:none}
+.sugoroku-note{margin:12px 0 0;padding:11px 13px;border-radius:12px;background:#f7f7f2;color:#5d6d5c;font-size:.82rem;line-height:1.7}
+.sugoroku-pdf{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.sugoroku-pdf a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:11px;background:#eaf3ed;color:#28533f;text-decoration:none;font-weight:800;font-size:.88rem}
+.easy-reassure{margin:14px 0 0;color:#49665a;font-size:.9rem;line-height:1.8}
+.easy-reassure strong{color:#28533f}
+@media(max-width:600px){.easy-choice-grid{grid-template-columns:1fr}.sugoroku-track{grid-template-columns:1fr 1fr}.sugoroku-stop{min-height:116px}.easy-choice{min-height:76px}}
+@media(max-width:360px){.sugoroku-track{grid-template-columns:1fr}.sugoroku-stop{min-height:auto}}
+
 </style>
 </head>
 <body>
@@ -109,14 +141,43 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
 </section>
 <header class="hero">
 <div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div>
-<h1>空家バンクを、<br>「探せる・相談できる入口」に。</h1>
-<p>家を探している方も、空家を貸したい・売りたい方も。まず自分に必要な情報へ進めるように、物件・手続き・相談先を整理しました。</p>
+<h1>実家や空き家のこと、<br>まずは気軽に考えてみませんか？</h1>
+<p>まだ決めていなくても大丈夫。知りたいことや気になることから、ゆっくり見ていける案内ページです。</p>
 <div class="hero-actions">
 <a class="hero-action primary" href="#property"><strong>🔎 空家を探したい方</strong><span>募集中の物件、費用、登録から内覧までの流れを見る</span></a>
 <a class="hero-action" href="#owner"><strong>🏠 空家を貸したい・売りたい方</strong><span>登録できる条件、必要書類、相談先を見る</span></a>
 </div>
 <div class="count-strip"><strong>1件</strong><span>募集中の掲載物件<br><small>2026年12月22日の確認時点。募集状況は変わる場合があります。</small></span><span style="margin-left:auto;font-size:.8rem">一覧ページの更新日：2025年4月19日</span></div>
 </header>
+
+<section class="easy-start" id="easy-start" aria-labelledby="easy-start-title">
+  <span class="easy-kicker">はじめての方も、まだ迷っている方も</span>
+  <h2 id="easy-start-title">空き家のこと、<br>まだ何も決まっていなくても大丈夫。</h2>
+  <p class="easy-lead">「実家をどうしよう」「空き家を借りてみたい」「地域で使えないかな」。そんな小さな疑問からで大丈夫です。今の気持ちに近いところを選んでみてください。</p>
+  <div class="easy-choice-grid" aria-label="気になることから選ぶ">
+    <a class="easy-choice" href="#owner"><span class="emoji" aria-hidden="true">🏠</span><span><strong>実家・空き家のことで悩んでいる</strong><small>貸す・売る・管理する。決める前の情報から</small></span></a>
+    <a class="easy-choice" href="#property"><span class="emoji" aria-hidden="true">🔎</span><span><strong>空き家を借りて住んでみたい</strong><small>物件や利用登録のことを知りたい</small></span></a>
+    <a class="easy-choice" href="#use-cases"><span class="emoji" aria-hidden="true">🌱</span><span><strong>地域やお店で活用できないかな</strong><small>住まい以外の使い方も考えたい</small></span></a>
+    <a class="easy-choice" href="#faq"><span class="emoji" aria-hidden="true">☕</span><span><strong>まだ決まっていない・少し知りたい</strong><small>まずはよくある疑問を見てみる</small></span></a>
+  </div>
+  <div class="sugoroku" aria-labelledby="sugoroku-title">
+    <h3 id="sugoroku-title">🎲 空き家のこれからを、すごろく気分で考えてみよう</h3>
+    <p class="sugoroku-intro">いきなり答えを出さなくても大丈夫。気になるマスから、少しずつ進めます。</p>
+    <div class="sugoroku-track" aria-label="空き家について考える4つのステップ">
+      <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">🏡</span><b>START：気づく</b><small>実家や空き家のことが、少し気になった</small></div>
+      <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">💬</span><b>1：話してみる</b><small>家族や相談先に、今の気持ちを伝える</small></div>
+      <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">🧭</span><b>2：選択肢を知る</b><small>住む・貸す・売る・活かす・管理する</small></div>
+      <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">🌷</span><b>GOAL：次の一歩</b><small>自分のペースで、できることから始める</small></div>
+    </div>
+    <p class="sugoroku-note">これは国土交通省の「空き家すごろく」の考え方を参考にした、このページ独自の案内です。実際の手続きや相談をゲームで決めるものではありません。</p>
+    <div class="sugoroku-pdf">
+      <a href="https://www.mlit.go.jp/jutakukentiku/house/akiya-taisaku/assets/pdf/2502_akiya-sugoroku_A4ol%201.pdf" target="_blank" rel="noopener noreferrer">📄 国土交通省の空き家すごろく（A4・PDF）</a>
+      <a href="https://www.mlit.go.jp/jutakukentiku/house/akiya-taisaku/assets/pdf/2502_akiya-sugoroku_A3Bol%201.pdf" target="_blank" rel="noopener noreferrer">🗺️ 大きく見たい方（A3・PDF）</a>
+    </div>
+  </div>
+  <p class="easy-reassure"><strong>相談するかどうかは、あとで決めて大丈夫。</strong>見るだけでも、家族と話すきっかけにするだけでも大丈夫です。</p>
+</section>
+
 
 <section class="share-hub" id="share-hub" aria-labelledby="share-title">
 <span class="tag">知らない人へ、次の一歩をつなぐ</span>
