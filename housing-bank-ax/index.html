@@ -27,6 +27,8 @@
 .share-template{padding:13px;margin:10px 0;background:#fff;border:1px solid #d4e2e9;border-radius:12px}
 .share-template strong{display:block;color:#17475c;margin-bottom:6px}
 .share-template p{font-size:.86rem;margin:0 0 8px;line-height:1.7}
+.share-template-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.share-template-actions button{flex:1 1 145px;min-height:44px;font-size:.84rem}
 .share-qr{background:#fff;border:1px solid #d4e2e9;border-radius:14px;padding:12px;text-align:center}
 .share-qr img{display:block;width:100%;max-width:160px;height:auto;margin:0 auto 8px}
 .share-qr small{display:block;color:#587080;line-height:1.5}
@@ -66,17 +68,32 @@
 <div class="share-template">
 <strong>① 空き家を所有している方へ</strong>
 <p>袖ケ浦市に空き家をお持ちで、貸す・売る・管理に悩んでいる方へ。市の空家バンク制度を、利用者目線で整理した案内ページがあります。まずは内容を見てみませんか？</p>
-<button type="button" data-copy-template="owner">この紹介文をコピー</button>
+<div class="share-template-actions">
+<button type="button" data-copy-template="owner">紹介文をコピー</button>
+<button type="button" data-share-template="owner">スマホで共有する</button>
+<button type="button" data-line-template="owner">LINEで送る</button>
+<button type="button" data-copy-url="owner">HPのURLをコピー</button>
+</div>
 </div>
 <div class="share-template">
 <strong>② 袖ケ浦市で住まいを探す方へ</strong>
 <p>袖ケ浦市で住まいを探している方へ。空家バンクの物件情報や利用登録の流れ、相談先をまとめたページです。移住や近居を考えている方にも共有してください。</p>
-<button type="button" data-copy-template="resident">この紹介文をコピー</button>
+<div class="share-template-actions">
+<button type="button" data-copy-template="resident">紹介文をコピー</button>
+<button type="button" data-share-template="resident">スマホで共有する</button>
+<button type="button" data-line-template="resident">LINEで送る</button>
+<button type="button" data-copy-url="resident">HPのURLをコピー</button>
+</div>
 </div>
 <div class="share-template">
 <strong>③ 自治会・地域団体・知人へ</strong>
 <p>地域に空き家のことで困っている方はいませんか？所有者にも、住まいを探す方にも役立つ袖ケ浦市空家バンクの案内です。必要としている方へお知らせください。</p>
-<button type="button" data-copy-template="community">この紹介文をコピー</button>
+<div class="share-template-actions">
+<button type="button" data-copy-template="community">紹介文をコピー</button>
+<button type="button" data-share-template="community">スマホで共有する</button>
+<button type="button" data-line-template="community">LINEで送る</button>
+<button type="button" data-copy-url="community">HPのURLをコピー</button>
+</div>
 </div>
 </div>
 <aside class="share-qr">
@@ -430,17 +447,20 @@
     }
     status(statusId,copied?(success||'コピーしました。LINEやメールに貼り付けて共有できます。'):'コピーできませんでした。表示されたURLまたは紹介文を長押ししてコピーしてください。');
   }
-  function lineShare(){window.open('https://line.me/R/msg/text/?'+encodeURIComponent(generalMessage),'_blank','noopener');}
-  async function nativeShare(statusId){
+  function lineShare(message=generalMessage){window.open('https://line.me/R/msg/text/?'+encodeURIComponent(message),'_blank','noopener');}
+  async function nativeShare(statusId, message=generalMessage){
     if(navigator.share){
-      try{await navigator.share({title:pageTitle,text:generalMessage,url:pageUrl});status(statusId,'共有画面を開きました。送信先を選んでください。');}
+      try{await navigator.share({title:pageTitle,text:message});status(statusId,'共有画面を開きました。送信先を選んでください。');}
       catch(e){if(e && e.name!=='AbortError')status(statusId,'共有画面を開けませんでした。LINEまたはURLコピーをご利用ください。');}
-    }else{copyText(pageUrl,statusId,'この端末・ブラウザーでは標準共有に対応していないため、URLをコピーしました。');}
+    }else{copyText(message,statusId,'この端末・ブラウザーでは標準共有に対応していないため、紹介文をコピーしました。');}
   }
   [['share-native','share-status'],['share-native-bottom','share-status-bottom']].forEach(([id,sid])=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>nativeShare(sid));});
   [['share-line','share-status'],['share-line-bottom','share-status-bottom']].forEach(([id,sid])=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>{lineShare();status(sid,'LINEの共有画面を開きます。送信先を選んでください。');});});
   [['share-copy-url','share-status'],['share-copy-bottom','share-status-bottom']].forEach(([id,sid])=>{const el=document.getElementById(id);if(el)el.addEventListener('click',()=>copyText(pageUrl,sid));});
   document.querySelectorAll('[data-copy-template]').forEach(el=>el.addEventListener('click',()=>copyText(templates[el.dataset.copyTemplate]||generalMessage,'share-status','紹介文とページURLをコピーしました。LINEやメールに貼り付けてください。')));
+  document.querySelectorAll('[data-share-template]').forEach(el=>el.addEventListener('click',()=>nativeShare('share-status',templates[el.dataset.shareTemplate]||generalMessage)));
+  document.querySelectorAll('[data-line-template]').forEach(el=>el.addEventListener('click',()=>{lineShare(templates[el.dataset.lineTemplate]||generalMessage);status('share-status','選んだ紹介文をLINEで送る画面を開きます。送信先を選んでください。');}));
+  document.querySelectorAll('[data-copy-url]').forEach(el=>el.addEventListener('click',()=>copyText(pageUrl,'share-status','ホームページのURLをコピーしました。紹介文に添えてお送りください。')));
 })();
 </script>
 
