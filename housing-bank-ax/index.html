@@ -138,12 +138,27 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
 @media(max-width:600px){.sugoroku-branch-grid{grid-template-columns:1fr}.sugoroku-branch{min-height:68px}}
 @media print{.official-board iframe{display:none}.official-board:after{content:"公式PDFはリンクから開いてください。";display:block;padding:12px;color:#444}}
 
+
+/* ページ上部の空家バンクAXポスター */
+.top-poster{margin:14px 0 18px;padding:10px;background:#fff;border:1px solid var(--border,#dce5db);border-radius:16px;box-shadow:var(--shadow-card,0 5px 18px rgba(38,69,51,.07));text-align:center}
+.top-poster a{display:block}
+.top-poster img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;margin:0 auto;border-radius:10px;background:#f7f7f2}
+.top-poster p{margin:7px 0 2px;font-size:.8rem;color:var(--muted,#52665c)}
+@media(max-width:520px){.top-poster{padding:6px;margin:10px 0 14px}.top-poster img{max-height:68vh}}
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#top">本文へスキップ</a>
 <main id="top">
 <div class="notice"><strong>非公式・個人制作の実験ページ（袖ケ浦市の公式ページではありません）</strong><br>市の公開情報を利用者目線で整理し、使いやすい入口を試作しています。物件の募集状況・条件・申込方法は、必ず市の公式ページまたは担当窓口で最新情報をご確認ください。</div>
+<section class="top-poster" aria-label="空家バンクAXポスター">
+  <a href="https://drive.google.com/file/d/1WJhccbaC47yORp80Hc67m-g8z0pDbdLX/view" target="_blank" rel="noopener" aria-label="ポスターをGoogleドライブで大きく表示">
+    <img src="https://drive.google.com/uc?export=view&id=1WJhccbaC47yORp80Hc67m-g8z0pDbdLX" alt="袖ケ浦市 空家バンクAXの案内ポスター。タップするとGoogleドライブで拡大表示できます。" loading="eager" fetchpriority="high">
+  </a>
+  <p>ポスターをタップすると、大きく表示できます。</p>
+</section>
+
 <a class="back" href="../">← 袖ケ浦 AX ポータルへ戻る</a>
 <nav class="access-toolbar" aria-label="表示設定">
   <span class="access-label">見やすさ設定</span>
