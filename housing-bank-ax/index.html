@@ -8,6 +8,9 @@
 <meta name="description" content="袖ケ浦市空き家バンクを利用者目線で見える化し、物件情報へのアクセスと制度改善を考える非公式AXプロトタイプ。">
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#183247;background:#edf5f8;--blue:#12627d;--line:#d4e2e9;--muted:#587080}*{box-sizing:border-box}body{margin:0;padding:20px 14px 90px}main{max-width:900px;margin:auto}.notice{background:#15344c;color:white;padding:12px 16px;border-radius:12px;font-size:.86rem;line-height:1.7}.hero{padding:28px 4px 20px}.eyebrow{color:#087d80;font-weight:900;letter-spacing:.12em;font-size:.75rem}h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.15;margin:10px 0}p{line-height:1.8;color:var(--muted)}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 8px 24px #193c5010}.tag{display:inline-block;padding:5px 9px;border-radius:8px;background:#e6f4f2;color:#096b63;font-size:.78rem;font-weight:850}.price{font-size:clamp(2rem,8vw,3rem);font-weight:950;color:#145b73;margin:8px 0}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact{padding:12px;border-radius:12px;background:#f2f7f9}.fact small{display:block;color:#647d8a;font-weight:750}.fact strong{display:block;margin-top:5px;font-size:1.05rem}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;margin:5px 6px 5px 0;border-radius:11px;background:var(--blue);color:white;text-decoration:none;font-weight:850}.cta.secondary{background:#e8f0f4;color:#17475c}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;position:relative;padding:0 0 18px 44px;line-height:1.7}.steps li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#dceff0;color:#075e66;font-weight:900}.issue{border-left:4px solid #d49a35;padding:10px 14px;margin:12px 0;background:#fff9ed;border-radius:0 10px 10px 0}.proposal{border-left:4px solid #14877c;padding:10px 14px;margin:12px 0;background:#eff9f6;border-radius:0 10px 10px 0}.small{font-size:.83rem}.back{display:inline-block;margin:16px 0;color:#12627d;font-weight:850}@media(max-width:520px){.facts{grid-template-columns:1fr 1fr}.panel{padding:16px}}button:focus-visible,a:focus-visible{outline:3px solid #e5a900;outline-offset:3px}
+
+/* Evidence-led impact diagrams */
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.impact-stat{padding:16px;border-radius:14px;background:#f3f8fa}.impact-stat strong{display:block;font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;color:#145b73}.impact-stat small{color:#587080;font-weight:750}.bar{display:flex;height:18px;overflow:hidden;border-radius:99px;background:#e4edf1;margin:12px 0}.bar .deal{width:46.1538%;background:#168b72}.bar .withdraw{width:53.8462%;background:#d4a04b}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.84rem;color:#456170}.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch;margin:16px 0}.flow-step{position:relative;background:#edf5f7;border:1px solid #d4e2e9;border-radius:12px;padding:13px 9px;text-align:center;font-weight:850;font-size:.9rem;line-height:1.5}.flow-step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:38%;z-index:2;color:#147c83;font-size:1.1rem;font-weight:950}.flow-step em{display:block;font-style:normal;font-size:.72rem;font-weight:650;color:#587080;margin-top:5px}.effect-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.effect{padding:13px;border:1px solid #cfe4df;border-radius:12px;background:#f0f8f5}.effect strong{display:block;color:#11685e;margin-bottom:5px}.evidence-note{font-size:.82rem;color:#617987;line-height:1.7}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{padding:9px 10px;border-bottom:1px solid #dbe6eb;text-align:left;white-space:nowrap}th{background:#eef4f6;color:#355365}.pill-ok{color:#08765e;font-weight:850}.pill-out{color:#98661d;font-weight:850}@media(max-width:620px){.impact-grid,.effect-list{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.flow-step:nth-child(2):after{display:none}.flow-step:nth-child(3):after{content:"↓";right:calc(50% - 6px);top:auto;bottom:-16px}.flow-step{min-height:92px}.table-wrap{margin-right:-5px}}
 </style>
 </head>
 <body>
@@ -20,6 +23,49 @@
 <div class="facts"><div class="fact"><small>所在地</small><strong>袖ケ浦市・蔵波</strong></div><div class="fact"><small>物件種別</small><strong>店舗兼住居</strong></div><div class="fact"><small>募集区分</small><strong>賃貸・募集中</strong></div><div class="fact"><small>登録時期</small><strong>令和7年4月</strong></div></div>
 <p class="small">※所在地の詳細、建物の状態、面積、間取り、写真、内覧可否、募集継続状況は、このページでは確認できていません。月額賃料以外の費用も未確認です。</p>
 <a class="cta" href="https://www.city.sodegaura.lg.jp/soshiki/toshi/bankjyouhoichiran.html" target="_blank" rel="noopener">袖ケ浦市の物件一覧を確認 ↗</a>
+</section>
+
+<section class="panel" id="historical-results" aria-labelledby="historical-title">
+<span class="tag">市公式PDFの実績資料を可視化</span>
+<h2 id="historical-title">過去13件の成約・取下げ結果</h2>
+<p>市が公開する「成約済・取下げ物件一覧」（PDF・1ページ）に掲載された物件番号1〜13を集計しました。</p>
+<div class="impact-grid">
+ <div class="impact-stat"><strong>6件</strong><small>成約済｜全体の46.2%</small></div>
+ <div class="impact-stat"><strong>7件</strong><small>取下げ｜全体の53.8%</small></div>
+</div>
+<div class="bar" role="img" aria-label="13件中、成約済6件、取下げ7件"><span class="deal"></span><span class="withdraw"></span></div>
+<div class="legend"><span><i class="dot" style="background:#168b72"></i>成約済 6件</span><span><i class="dot" style="background:#d4a04b"></i>取下げ 7件</span></div>
+<h3>取下げ7件の内訳</h3>
+<div class="impact-grid">
+ <div class="impact-stat"><strong>6件</strong><small>所有者の意向による取下げ</small></div>
+ <div class="impact-stat"><strong>1件</strong><small>台風被害による取下げ</small></div>
+</div>
+<p class="evidence-note">対象期間：平成29年10月〜令和5年2月。割合は掲載13件を分母に算出（6÷13、7÷13）。これは掲載履歴の集計であり、現在の空き家バンク全体の成約率・事業成果を示すものではありません。また、取下げ理由からウェブ導線が原因だとは判断できません。</p>
+<a class="cta secondary" href="https://www.city.sodegaura.lg.jp/uploaded/attachment/31897.pdf" target="_blank" rel="noopener">根拠となる市公式PDFを開く ↗</a>
+<div class="table-wrap"><table aria-label="過去13件の物件履歴集計"><thead><tr><th>区分</th><th>件数</th><th>割合</th></tr></thead><tbody><tr><td class="pill-ok">成約済</td><td>6</td><td>46.2%</td></tr><tr><td class="pill-out">取下げ</td><td>7</td><td>53.8%</td></tr><tr><td>うち所有者意向</td><td>6</td><td>—</td></tr><tr><td>うち台風被害</td><td>1</td><td>—</td></tr></tbody></table></div>
+</section>
+<section class="panel" aria-labelledby="ax-effect-title">
+<span class="tag">AX導入で期待する効果｜仮説</span>
+<h2 id="ax-effect-title">情報の入口を変えると、何が変わる？</h2>
+<div class="flow" role="img" aria-label="見つける、比較する、相談する、内覧するの4段階"><div class="flow-step">① 見つける<em>一覧へすぐ到達</em></div><div class="flow-step">② 比較する<em>写真・間取り・費用</em></div><div class="flow-step">③ 相談する<em>質問・条件確認</em></div><div class="flow-step">④ 内覧する<em>見学につなげる</em></div></div>
+<h3>利用者・市役所・地域への期待効果</h3>
+<div class="effect-list">
+<div class="effect"><strong>🔎 利用者</strong>探す手間や情報不足による迷いを減らす。</div>
+<div class="effect"><strong>🏢 市役所</strong>問い合わせ内容を整理し、同じ説明の繰り返しを減らす可能性。</div>
+<div class="effect"><strong>🏠 所有者</strong>物件の魅力や条件が伝わり、希望者とのミスマッチを抑える。</div>
+<div class="effect"><strong>🌱 地域</strong>空き家の活用機会を広げ、住まいや店舗の選択肢を増やす。</div>
+</div>
+<p class="evidence-note">上記は改善によって期待する効果で、実測済みの成果ではありません。所有者の意向、建物の状態、災害等による取下げを解消できると保証するものでもありません。</p>
+</section>
+<section class="panel" aria-labelledby="measure-title">
+<h2 id="measure-title">効果を「見える数字」で検証する</h2>
+<div class="impact-grid">
+<div class="impact-stat"><strong>入口</strong><small>一覧到達率・離脱率</small></div>
+<div class="impact-stat"><strong>比較</strong><small>写真・間取り等の掲載率</small></div>
+<div class="impact-stat"><strong>相談</strong><small>問い合わせ・内覧移行率</small></div>
+<div class="impact-stat"><strong>成約</strong><small>成約件数・成約までの日数</small></div>
+</div>
+<p>改善前の基準値を取り、一定期間後に同じ指標を比較します。取下げ理由も「所有者都合」「災害・建物状態」「条件不一致」「連絡不成立」など、個人情報に配慮した分類で記録すると、ウェブ改善で対応できる課題と別の支援が必要な課題を分けられます。</p>
 </section>
 <section class="panel"><h2>利用者が情報にたどり着くまで</h2><ol class="steps"><li><strong>制度説明ページを探す</strong><br>物件一覧へのリンクが説明ページ下部にあり、入口を見つけにくい。</li><li><strong>一覧ページを開く</strong><br>提供された確認内容では、表形式の情報が中心で、写真・地図・間取り図がない。</li><li><strong>詳しい情報を知りたい</strong><br>詳細所在地や内覧には利用登録が必要と案内されている。</li><li><strong>書類を提出して登録を待つ</strong><br>申込書・誓約書・身分証の提出が必要で、登録完了まで約3週間との情報。</li></ol><p class="small">上記はユーザー提供の調査内容を整理したものです。必要書類・所要日数・公開範囲は、必ず市の最新案内で再確認してください。</p></section>
 <section class="panel"><h2>入口で離脱を生む4つの課題</h2>
