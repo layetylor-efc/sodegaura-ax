@@ -36,12 +36,76 @@
 .share-bottom{margin:18px 0 24px}
 @media(max-width:650px){.share-actions{grid-template-columns:1fr}.share-lower{grid-template-columns:1fr}.share-qr{max-width:220px;margin:auto}}
 @media print{body{padding:0;background:#fff}.share-hub{break-inside:avoid;box-shadow:none}.share-actions,.share-template button,.sticky-actions{display:none!important}.share-lower{grid-template-columns:1fr 170px}.share-qr{border:1px solid #777}.share-qr img{max-width:145px}}
+
+/* ===== AX Design System v2 / 2026-12-22 ===== */
+:root{--brand-900:#12384a;--brand-700:#17627a;--brand-600:#247d91;--action:#176b58;--action-soft:#eaf5f0;--warning:#805b1d;--surface:#fff;--surface-soft:#f3f7f9;--text:#193746;--text-muted:#526c79;--border:#d6e1e7;--focus:#b77912;--radius-card:16px;--radius-control:10px;--shadow-card:0 5px 18px rgba(20,55,72,.07);--base-font:100%}
+html{font-size:var(--base-font);scroll-padding-top:18px}
+body{color:var(--text);background:#f3f6f8}
+main{max-width:1040px}
+.notice{background:var(--brand-900);border-radius:12px;box-shadow:var(--shadow-card)}
+.hero{padding:clamp(24px,4vw,44px) 4px 20px}
+h1,h2,h3,h4{color:var(--brand-900);letter-spacing:.005em}
+h1{font-weight:850;letter-spacing:-.025em}h2{font-weight:800}p{color:var(--text-muted)}
+.panel,.share-hub,.route-hub,.push-system,.awareness,.vision-banner{border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.panel{border-color:var(--border)}
+.hero-action{border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:0 2px 8px rgba(20,55,72,.04);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.hero-action:hover,.route-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card)}
+.hero-action.primary{background:var(--action-soft);border-color:#9bc8b8}.hero-action strong{color:var(--brand-900)}
+.cta,.share-actions button,.share-template-actions button,.sticky-actions a{border-radius:var(--radius-control);font-weight:800;letter-spacing:.01em;transition:filter .15s ease,transform .15s ease}
+.cta:hover,.share-actions button:hover,.share-template-actions button:hover{filter:brightness(.96);transform:translateY(-1px)}
+.share-hub{border:1px solid #c8ddd5;background:linear-gradient(145deg,#f4faf7,#f3f8fb)}
+.share-template{border-radius:13px;border-color:var(--border);padding:16px}
+.share-template-actions button{flex:1 1 155px;min-height:48px}
+.share-template-actions button:first-child{background:var(--brand-700);color:#fff}
+.share-template-actions button:nth-child(2){background:#e7f0f4;color:#17475c}
+.share-template-actions button:nth-child(3){background:#e9f5ed;color:#176b45}
+.share-template-actions button:nth-child(4){background:#f0f2f4;color:#344f5d}
+.share-status{padding:8px 10px;border-radius:8px;background:#eaf5f0}
+.sticky-actions{padding:7px;border-radius:14px;box-shadow:0 8px 26px rgba(15,45,60,.18);padding-bottom:max(7px,env(safe-area-inset-bottom))}
+.sticky-actions a{min-height:46px;display:flex;align-items:center;justify-content:center}
+table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.evidence-note{font-size:.88rem}
+.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;background:#fff;color:var(--brand-900);padding:12px;border:2px solid var(--focus);border-radius:8px}
+.skip-link:focus{left:8px}
+.access-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;background:#fff;border:1px solid var(--border);border-radius:12px}
+.access-label,.page-search>label{font-weight:850;color:var(--brand-900)}
+.font-controls{display:flex;gap:6px;flex-wrap:wrap}
+.font-controls button,.page-search button{min-height:42px;padding:8px 13px;border:1px solid var(--border);border-radius:9px;background:#edf3f6;color:var(--brand-900);font:inherit;font-weight:800;cursor:pointer}
+.font-controls button[aria-pressed=true]{background:var(--brand-700);color:#fff;border-color:var(--brand-700)}
+.page-search{margin:12px 0 18px;padding:14px;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-card)}
+.page-search>label{display:block;margin-bottom:8px}.page-search-row{display:flex;gap:8px}
+.page-search input{flex:1;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #9db2bd;border-radius:9px;font:inherit;color:var(--text);background:#fff}
+.page-search input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.page-search p{margin:8px 0 0;font-size:.84rem}
+#page-search-results{margin:10px 0 0;padding-left:1.25rem;display:grid;gap:7px}
+#page-search-results[hidden]{display:none}#page-search-results a{color:var(--brand-700);font-weight:750;text-decoration:underline;text-underline-offset:3px}
+:where(button,a,summary,input,select):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:520px){.access-toolbar{align-items:flex-start}.font-controls{width:100%}.font-controls button{flex:1}.page-search-row{flex-wrap:wrap}.page-search input{flex-basis:100%}.page-search button{width:100%}.sticky-actions{width:calc(100% - 16px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{.access-toolbar,.page-search,.skip-link{display:none!important}body{background:#fff;padding:0 8px 12px}.panel,.share-hub,.route-hub{box-shadow:none;break-inside:avoid}.sticky-actions{display:none!important}}
+
 </style>
 </head>
 <body>
 <main id="top">
 <div class="notice"><strong>非公式・個人制作の実験ページ（袖ケ浦市の公式ページではありません）</strong><br>市の公開情報を利用者目線で整理し、使いやすい入口を試作しています。物件の募集状況・条件・申込方法は、必ず市の公式ページまたは担当窓口で最新情報をご確認ください。</div>
 <a class="back" href="../">← 袖ケ浦 AX ポータルへ戻る</a>
+<nav class="access-toolbar" aria-label="表示設定">
+  <span class="access-label">見やすさ設定</span>
+  <div class="font-controls" role="group" aria-label="文字の大きさ">
+    <button type="button" data-font="100" aria-pressed="true">標準</button>
+    <button type="button" data-font="112" aria-pressed="false">大きく</button>
+    <button type="button" data-font="125" aria-pressed="false">特大</button>
+  </div>
+</nav>
+<section class="page-search" aria-labelledby="page-search-title">
+  <label id="page-search-title" for="page-search-input">ページ内検索</label>
+  <div class="page-search-row">
+    <input id="page-search-input" type="search" placeholder="例：登録、必要書類、税収、相談先" autocomplete="off">
+    <button type="button" id="page-search-clear">クリア</button>
+  </div>
+  <p id="page-search-status" role="status" aria-live="polite">知りたい言葉を入力すると、関連する見出しを探せます。</p>
+  <ul id="page-search-results" hidden></ul>
+</section>
 <header class="hero">
 <div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div>
 <h1>空家バンクを、<br>「探せる・相談できる入口」に。</h1>
@@ -433,6 +497,32 @@
     resident: '袖ケ浦市で住まいを探している方へ。空家バンクの物件情報や利用登録の流れ、相談先をまとめたページです。移住や近居を考えている方にも共有してください。\n' + pageUrl,
     community: '地域に空き家のことで困っている方はいませんか？所有者にも、住まいを探す方にも役立つ袖ケ浦市空家バンクの案内です。必要としている方へお知らせください。\n' + pageUrl
   };
+  // 表示文字サイズ：選択はページ内で適用。外部送信・個人情報保存なし
+  const fontButtons=[...document.querySelectorAll('[data-font]')];
+  fontButtons.forEach(btn=>btn.addEventListener('click',()=>{
+    document.documentElement.style.setProperty('--base-font',btn.dataset.font+'%');
+    fontButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  }));
+  // 見出しを索引化してページ内検索
+  const searchInput=document.getElementById('page-search-input');
+  const searchResults=document.getElementById('page-search-results');
+  const searchStatus=document.getElementById('page-search-status');
+  const searchClear=document.getElementById('page-search-clear');
+  const searchIndex=[...document.querySelectorAll('main h2,main h3,main h4')]
+    .map((heading,i)=>({heading,id:heading.id||('ax-search-'+i),text:heading.textContent.trim(),section:heading.closest('section')||heading.parentElement}))
+    .filter(item=>item.text);
+  searchIndex.forEach(item=>{if(!item.heading.id)item.heading.id=item.id;});
+  function runPageSearch(){
+    const q=(searchInput.value||'').trim().toLocaleLowerCase('ja');
+    searchResults.replaceChildren();
+    if(!q){searchResults.hidden=true;searchStatus.textContent='知りたい言葉を入力すると、関連する見出しを探せます。';return;}
+    const hits=searchIndex.filter(item=>(item.text+' '+item.section.textContent).toLocaleLowerCase('ja').includes(q)).slice(0,12);
+    searchResults.hidden=hits.length===0;
+    hits.forEach(item=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.text;li.appendChild(a);searchResults.appendChild(li);});
+    searchStatus.textContent=hits.length?hits.length+'件の関連見出しが見つかりました。':'該当する見出しがありません。別の言葉でお試しください。';
+  }
+  if(searchInput){searchInput.addEventListener('input',runPageSearch);searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=searchResults.querySelector('a');if(first)first.click();}});}
+  if(searchClear)searchClear.addEventListener('click',()=>{searchInput.value='';runPageSearch();searchInput.focus();});
   function status(id, message){const el=document.getElementById(id);if(el)el.textContent=message;}
   async function copyText(value, statusId, success){
     let copied=false;
