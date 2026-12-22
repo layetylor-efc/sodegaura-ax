@@ -123,6 +123,21 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
 .official-board small{display:block;margin-top:8px;color:#74694c;font-size:.76rem;line-height:1.6}
 @media(max-width:600px){.official-board iframe{height:420px}}
 
+
+/* 分岐型すごろく：行き先を自分で選べる */
+.sugoroku-branches{margin:15px 0 4px;padding:15px;border-radius:15px;background:#fffaf0;border:1px solid #f0dfb9}
+.sugoroku-branches h4{margin:0 0 5px;color:#654b1f;font-size:1rem}
+.sugoroku-branches>p{margin:0 0 12px;color:#766747;font-size:.84rem;line-height:1.6}
+.sugoroku-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.sugoroku-branch{display:grid;grid-template-columns:34px 1fr;column-gap:8px;align-items:center;min-height:76px;padding:11px;border:1px solid #e9d8ae;border-radius:12px;background:#fff;color:#4f482f;text-decoration:none}
+.sugoroku-branch>span{grid-row:span 2;font-size:1.55rem;text-align:center}
+.sugoroku-branch strong{font-size:.9rem;line-height:1.45}
+.sugoroku-branch small{font-size:.77rem;line-height:1.45;color:#71694f}
+.sugoroku-branch:hover{background:#fffdf6;border-color:#c79b43}
+.sugoroku-branch:focus-visible{outline:3px solid #285f47;outline-offset:3px}
+@media(max-width:600px){.sugoroku-branch-grid{grid-template-columns:1fr}.sugoroku-branch{min-height:68px}}
+@media print{.official-board iframe{display:none}.official-board:after{content:"公式PDFはリンクから開いてください。";display:block;padding:12px;color:#444}}
+
 </style>
 </head>
 <body>
@@ -149,8 +164,8 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
 </section>
 <header class="hero">
 <div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div>
-<h1>実家や空き家のこと、<br>まずは気軽に考えてみませんか？</h1>
-<p>まだ決めていなくても大丈夫。知りたいことや気になることから、ゆっくり見ていける案内ページです。</p>
+<h1>空き家のこと、<br>ちょっと気になったら。</h1>
+<p>借りたい方も、貸したい方も、まだ迷っている方も。今の状況に近い入口から、必要な情報を見つけられます。</p>
 <div class="hero-actions">
 <a class="hero-action primary" href="#property"><strong>🔎 空家を探したい方</strong><span>募集中の物件、費用、登録から内覧までの流れを見る</span></a>
 <a class="hero-action" href="#owner"><strong>🏠 空家を貸したい・売りたい方</strong><span>登録できる条件、必要書類、相談先を見る</span></a>
@@ -176,6 +191,16 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
       <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">💬</span><b>1：話してみる</b><small>家族や相談先に、今の気持ちを伝える</small></div>
       <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">🧭</span><b>2：選択肢を知る</b><small>住む・貸す・売る・活かす・管理する</small></div>
       <div class="sugoroku-stop"><span class="stop-icon" aria-hidden="true">🌷</span><b>GOAL：次の一歩</b><small>自分のペースで、できることから始める</small></div>
+    </div>
+    <div class="sugoroku-branches" aria-labelledby="branch-title">
+      <h4 id="branch-title">ここから先は、気になる道を選べます</h4>
+      <p>サイコロを振らなくても、順番どおりに進まなくても大丈夫です。</p>
+      <div class="sugoroku-branch-grid">
+        <a href="#owner" class="sugoroku-branch"><span aria-hidden="true">🏠</span><strong>自分や家族が住む・家を引き継ぐ</strong><small>実家のこと、所有者のことを知る</small></a>
+        <a href="#property" class="sugoroku-branch"><span aria-hidden="true">🔑</span><strong>誰かに貸す・借りる</strong><small>物件情報や空家バンクの流れを見る</small></a>
+        <a href="#use-cases" class="sugoroku-branch"><span aria-hidden="true">🌱</span><strong>地域で活かす</strong><small>お店や地域活動で使う可能性を考える</small></a>
+        <a href="#faq" class="sugoroku-branch"><span aria-hidden="true">☕</span><strong>まだ決めずに、少し知る</strong><small>よくある疑問からゆっくり確認する</small></a>
+      </div>
     </div>
     <p class="sugoroku-note">これは国土交通省の「空き家すごろく」の考え方を参考にした、このページ独自の案内です。実際の手続きや相談をゲームで決めるものではありません。</p>
     <div class="official-board" aria-label="国土交通省の空き家すごろくPDFプレビュー">
