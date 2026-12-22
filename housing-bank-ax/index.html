@@ -105,7 +105,7 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
     <button type="button" id="page-search-clear">クリア</button>
   </div>
   <p id="page-search-status" role="status" aria-live="polite">知りたい言葉を入力すると、関連する見出しを探せます。</p>
-  <ul id="page-search-results" hidden></ul>
+  <ul id="page-search-results" aria-label="検索結果" hidden></ul>
 </section>
 <header class="hero">
 <div class="eyebrow">SODEGAURA AX / HOUSING ACCESS</div>
@@ -517,12 +517,30 @@ table{font-size:.94rem}th{font-weight:800}td,th{padding:11px 12px}.small,.eviden
     const q=(searchInput.value||'').trim().toLocaleLowerCase('ja');
     searchResults.replaceChildren();
     if(!q){searchResults.hidden=true;searchStatus.textContent='知りたい言葉を入力すると、関連する見出しを探せます。';return;}
-    const hits=searchIndex.filter(item=>(item.text+' '+item.section.textContent).toLocaleLowerCase('ja').includes(q)).slice(0,12);
+    // 見出し自体の一致を最優先。本文一致は補助点として扱い、同一セクションの重複候補を抑える。
+    const scored=searchIndex.map(item=>{
+      const heading=item.text.toLocaleLowerCase('ja');
+      const sectionText=item.section.textContent.toLocaleLowerCase('ja');
+      const parentText=(item.heading.parentElement?.textContent||'').toLocaleLowerCase('ja');
+      const score=heading===q?100:heading.includes(q)?80:parentText.includes(q)?45:sectionText.includes(q)?20:0;
+      return {...item,score};
+    }).filter(item=>item.score>0).sort((a,b)=>b.score-a.score);
+    const seenSections=new Set();
+    const hits=[];
+    for(const item of scored){
+      const sectionKey=item.section.id||item.section;
+      if(item.score<80&&seenSections.has(sectionKey))continue;
+      seenSections.add(sectionKey);hits.push(item);
+      if(hits.length===8)break;
+    }
     searchResults.hidden=hits.length===0;
     hits.forEach(item=>{const li=document.createElement('li');const a=document.createElement('a');a.href='#'+item.id;a.textContent=item.text;li.appendChild(a);searchResults.appendChild(li);});
-    searchStatus.textContent=hits.length?hits.length+'件の関連見出しが見つかりました。':'該当する見出しがありません。別の言葉でお試しください。';
+    searchStatus.textContent=hits.length?hits.length+'件の関連見出しを表示しています。見つからない場合は、別の言葉でも検索できます。':'該当する見出しがありません。別の言葉でお試しください。';
   }
-  if(searchInput){searchInput.addEventListener('input',runPageSearch);searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=searchResults.querySelector('a');if(first)first.click();}});}
+  if(searchInput){searchInput.addEventListener('input',runPageSearch);searchInput.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const first=searchResults.querySelector('a');if(first)first.click();}
+    if(e.key==='Escape'){searchInput.value='';runPageSearch();}
+  });}
   if(searchClear)searchClear.addEventListener('click',()=>{searchInput.value='';runPageSearch();searchInput.focus();});
   function status(id, message){const el=document.getElementById(id);if(el)el.textContent=message;}
   async function copyText(value, statusId, success){
