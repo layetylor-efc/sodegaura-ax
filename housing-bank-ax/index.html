@@ -80,7 +80,7 @@
 </div>
 </div>
 <aside class="share-qr">
-<img id="share-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=8&amp;data=https%3A%2F%2Flayetylor-efc.github.io%2Fsodegaura-ax%2Fhousing-bank-ax%2F" width="220" height="220" loading="lazy" alt="この空家バンクAXページを開くQRコード">
+<img id="share-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;margin=8&amp;data=https%3A%2F%2Flayetylor-efc.github.io%2Fsodegaura-ax%2Fhousing-bank-ax%2F" width="220" height="220" loading="eager" alt="この空家バンクAXページを開くQRコード">
 <strong>紙でも共有できます</strong>
 <small>自治会回覧・掲示板・チラシに印刷してご利用ください。</small>
 </aside>
@@ -418,14 +418,17 @@
   };
   function status(id, message){const el=document.getElementById(id);if(el)el.textContent=message;}
   async function copyText(value, statusId, success){
-    try{
-      if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(value);}
-      else{
+    let copied=false;
+    if(navigator.clipboard && window.isSecureContext){
+      try{await navigator.clipboard.writeText(value);copied=true;}catch(e){}
+    }
+    if(!copied){
+      try{
         const area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
-        const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy failed');
-      }
-      status(statusId,success||'コピーしました。LINEやメールに貼り付けて共有できます。');
-    }catch(e){status(statusId,'コピーできませんでした。表示されたURLまたは紹介文を長押ししてコピーしてください。');}
+        copied=document.execCommand('copy');area.remove();
+      }catch(e){copied=false;}
+    }
+    status(statusId,copied?(success||'コピーしました。LINEやメールに貼り付けて共有できます。'):'コピーできませんでした。表示されたURLまたは紹介文を長押ししてコピーしてください。');
   }
   function lineShare(){window.open('https://line.me/R/msg/text/?'+encodeURIComponent(generalMessage),'_blank','noopener');}
   async function nativeShare(statusId){
